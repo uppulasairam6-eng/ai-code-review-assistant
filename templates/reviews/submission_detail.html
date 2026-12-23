@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submission Details</title>
+</head>
+<body>
+    <h1>{{ submission.title }}</h1>
+    <p>Language: {{ submission.programming_language }}</p>
+    <p>Submitted on: {{ submission.created_at }}</p>
+    <h2>Source Code</h2>
+    <pre><code>{{ submission.source_code }}</code></pre>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

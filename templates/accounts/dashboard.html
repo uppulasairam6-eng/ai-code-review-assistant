@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    {% if messages %}
+        {% for message in messages %}
+             <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    <h1>Welcome to AI Code Review Assistant</h1>
+    <h2>Hello, {{ request.user.username }}!</h2>
+    <p>You have successfully logged in.</p>
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+    <hr>
+<h2>My Submissions</h2>
+{% if submissions %}
+    {% for submission in submissions %}
+        <div>
+            <h3>{{ submission.title }}</h3>
+            <p>Language: {{ submission.programming_language }}</p>
+            <p>Submitted on: {{ submission.created_at }}</p>
+            <a href="{% url 'submission_detail' submission.pk %}"> View Details </a>
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>You haven't submitted any code yet.</p>
+{% endif %}
+</body>
+</html>
+
+    
+
