@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,6 +10,11 @@
     <p>Submitted on: {{ submission.created_at }}</p>
     <h2>Source Code</h2>
     <pre><code>{{ submission.source_code }}</code></pre>
+    <hr>
+    <h2>AI Code Review</h2>
+    <div>
+        {{ review.review_result|linebreaks }}
+    </div>
     <a href="{% url 'dashboard' %}">Back to Dashboard</a>
 </body>
 </html>

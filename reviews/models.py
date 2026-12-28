@@ -12,3 +12,10 @@ class CodeSubmission(models.Model):
     def __str__(self):
         return self.title
 
+class CodeReview(models.Model):
+    submission = models.OneToOneField(CodeSubmission,on_delete=models.CASCADE)
+    review_result = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Review for {self.submission.title}"
