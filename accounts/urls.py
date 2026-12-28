@@ -8,4 +8,5 @@ urlpatterns = [
     path('dashboard/',views.DashboardView.as_view(),name='dashboard'),
     path('logout/',views.LogoutView.as_view(),name='logout'),
     path('submission/<int:pk>/',views.CodeSubmissionDetailView.as_view(),name='submission_detail'),
+    path('review_history/',views.ReviewHistoryView.as_view(),name='review_history'),
 ]

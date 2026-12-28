@@ -1,14 +1,50 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
     <title>Submit Code</title>
+    <link rel="stylesheet" href="{% static 'css/submit_code.css' %}">
 </head>
 <body>
-    <h1>Submit Your Code</h1>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Submit Code</button>
-    </form>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>CodeReview AI</h2>
+         <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'submit_code' %}" class="active">
+                Submit Code
+            </a>
+            <a href="{% url 'review_history' %}">Review History</a>
+        </nav>
+        </aside>
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Submit Your Code</h1>
+                <p>Analyze your code with AI-powered code review.</p>
+            </header>
+            <!-- Code Submission Form -->
+            <section class="submission-section">
+                <h2>Code Submission</h2>
+                <form method="POST" id="codeForm">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+                    <button type="submit" id="reviewButton">
+                        Review Code
+                    </button>
+                </form>
+            </section>
+            <!-- AI Review Output -->
+            <section class="review-section">
+                <h2>AI Code Review</h2>
+                <div id="reviewStatus"></div>
+                <div id="reviewResult"></div>
+            </section>
+        </main>
+    </div>
+    <script src="{% static 'js/submit_code.js' %}"></script>
 </body>
 </html>

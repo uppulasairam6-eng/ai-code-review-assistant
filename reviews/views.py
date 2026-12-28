@@ -3,8 +3,8 @@ from django.views import View
 from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import CodeSubmissionForm
 from .models import CodeReview,CodeSubmission
-from .ai_service import review_code
-
+from django.http import StreamingHttpResponse
+from .ai_service import review_code_stream
 
 
 class CodeSubmissionView(LoginRequiredMixin,View):
@@ -17,9 +17,26 @@ class CodeSubmissionView(LoginRequiredMixin,View):
             submission = form.save(commit=False)
             submission.user = request.user
             submission.save()
-            result = review_code(submission.source_code,submission.programming_language)
-            CodeReview.objects.create(submission=submission, review_result=result)
-            return redirect('dashboard')
+            def generate_review():
+                review_result = ""
+                try:
+                    for chunk in review_code_stream(
+                        submission.source_code,
+                        submission.programming_language
+                    ):
+                        review_result += chunk
+                        yield chunk
+                    CodeReview.objects.create(
+                        submission=submission,
+                        review_result=review_result
+                    )
+                except Exception as e:
+                    yield f"\n\nError generating review: {str(e)}"
+            response = StreamingHttpResponse(
+                generate_review(),
+                content_type='text/plain'
+            )
+            return response
         return render(request, 'reviews/submit_code.html', {'form': form})
 
 

@@ -44,6 +44,10 @@ class DashboardView(LoginRequiredMixin,View):
         submissions = CodeSubmission.objects.filter(user=request.user).order_by('-created_at')
         return render(request,'accounts/dashboard.html',{'submissions':submissions})
 
+class ReviewHistoryView(LoginRequiredMixin, View):
+    def get(self, request):
+        submissions = CodeSubmission.objects.filter(user=request.user).order_by('-created_at')
+        return render(request,'accounts/review_history.html',{'submissions': submissions})
 
 class LogoutView(View):
     def post(self,request):
