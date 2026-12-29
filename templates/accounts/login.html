@@ -1,21 +1,85 @@
+
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AI Code Review Assistant</title>
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
 </head>
 <body>
-    <h1>Login to Your Account</h1>
-    <p>AI-Powered Code Review Assistant</p>
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{message}}</p>
-        {% endfor %}  
-    {% endif %}      
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Login</button>
-    </form>
-    <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+
+    <div class="auth-container">
+
+        <div class="auth-left">
+            <div class="brand">
+                <span class="brand-icon">AI</span>
+                <span>CodeReview</span>
+            </div>
+
+            <div class="welcome-content">
+                <h1>Welcome Back!</h1>
+                <p>
+                    Review your code smarter. Find bugs, improve quality,
+                    and write better code with AI assistance.
+                </p>
+
+                <div class="feature">
+                    <span>✓</span> AI-powered code analysis
+                </div>
+
+                <div class="feature">
+                    <span>✓</span> Security and bug detection
+                </div>
+
+                <div class="feature">
+                    <span>✓</span> Instant improvement suggestions
+                </div>
+            </div>
+
+            <p class="left-footer">Your intelligent coding companion.</p>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-card">
+
+                <div class="mobile-brand">
+                    <span class="brand-icon">AI</span>
+                    <span>CodeReview</span>
+                </div>
+
+                <h2>Login to your account</h2>
+                <p class="subtitle">Enter your credentials to continue.</p>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="auth-button">
+                        Login
+                    </button>
+                </form>
+
+                <p class="auth-footer">
+                    Don't have an account?
+                    <a href="{% url 'register' %}">Create an account</a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html>
@@ -6,19 +7,59 @@
     <link rel="stylesheet" href="{% static 'css/review_history.css' %}">
 </head>
 <body>
+
     <h1>Review History</h1>
     <p>Your previous code submissions</p>
+    <a href="{% url 'dashboard' %}" class="back-button">
+    ← Back to Dashboard
+    </a>
+
     {% for submission in submissions %}
+
         <div class="submission-card">
+
             <h3>{{ submission.title }}</h3>
-            <p>Language: {{ submission.programming_language }}</p>
-            <p>Submitted: {{ submission.created_at }}</p>
-            <a href="{% url 'submission_detail' submission.pk %}">
-                View Review
-            </a>
+
+            <p>
+                Language: {{ submission.programming_language }}
+            </p>
+
+            <p>
+                Submitted: {{ submission.created_at }}
+            </p>
+
+            {% if submission.codereview %}
+
+                <p>
+                    Status:
+
+                    <span class="status-badge status-{{ submission.codereview.status|lower }}">
+                        {{ submission.codereview.get_status_display }}
+                    </span>
+                </p>
+
+                <a href="{% url 'submission_detail' submission.pk %}">
+                    View Review
+                </a>
+
+            {% else %}
+
+                <p>
+                    Status:
+                    <span class="status-badge status-failed">
+                        No review available
+                    </span>
+                </p>
+
+            {% endif %}
+
         </div>
+
     {% empty %}
+
         <p>You haven't submitted any code yet.</p>
+
     {% endfor %}
+
 </body>
 </html>

@@ -13,8 +13,10 @@ class CodeSubmission(models.Model):
         return self.title
 
 class CodeReview(models.Model):
+    STATUS_CHOICES = [('PENDING','pending'),('COMPLETED','completed'),('FAILED','failed')]
     submission = models.OneToOneField(CodeSubmission,on_delete=models.CASCADE)
-    review_result = models.TextField()
+    review_result = models.TextField(blank=True)
+    status = models.CharField(max_length=10,choices=STATUS_CHOICES,default='PENDING')
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
